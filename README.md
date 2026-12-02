@@ -26,4 +26,6 @@ Use Bun with the committed lockfile. Run `bun install --frozen-lockfile`, `bun t
 
 ## Kiroween
 
+The [product design](.kiro/specs/repair-receipts/design.md) covers each screen, the live browser storage model and the proposed Rust delivery service. The [Kiro implementation brief](.kiro/specs/repair-receipts/tasks.md) specifies the next feature and its acceptance tests. Run `bun run lint` to check source, tests and build tooling for unused imports and bindings.
+
 Proposed category: Resurrection. The original mechanism is carbon paper: one entry produces two independently retained records. Counterfoil adds version comparison and a return path for the customer’s decision. The project spec is tracked in `.kiro/specs/repair-receipts/`. This build was implemented in Codex. A genuine Kiro development session and its evidence are still needed before submitting.

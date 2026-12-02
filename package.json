@@ -2,7 +2,17 @@
   "name": "kiroween-counterfoil",
   "private": true,
   "type": "module",
-  "scripts": {"build": "bun build.mjs", "test": "bun test"},
-  "dependencies": {"react": "^19.2.0", "react-dom": "^19.2.0"},
-  "devDependencies": {"@playwright/test": "^1.55.0"}
+  "scripts": {
+    "build": "bun build.mjs",
+    "test": "bun test",
+    "lint": "biome lint --only=correctness/noUnusedImports --only=correctness/noUnusedVariables --only=correctness/noUnusedFunctionParameters --error-on-warnings src scripts tests build.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.8",
+    "@playwright/test": "^1.55.0"
+  }
 }
