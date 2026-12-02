@@ -10,7 +10,7 @@ try{
  console.log("Launching test browser");
  browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||"msedge",headless:true,timeout:15000});
  const shop=await browser.newPage(), customer=await browser.newPage({viewport:{width:390,height:844}});
- const url="http://127.0.0.1:"+site.address().port;await shop.goto(url);await shop.getByText("Fill with example repair").click();await shop.getByText("Issue receipt",{exact:true}).click();
+ const url=process.env.COUNTERFOIL_TEST_URL||"http://127.0.0.1:"+site.address().port;await shop.goto(url);await shop.getByText("Fill with example repair").click();await shop.getByText("Issue receipt",{exact:true}).click();
  const link=()=>shop.getByLabel("Customer handoff link").inputValue();
  const old=await link();await customer.goto(old);await customer.getByRole("heading",{name:"Transistor radio"}).waitFor();
  const download=customer.waitForEvent("download");await customer.getByText("Save offline copy").click();const file=await (await download).path();
